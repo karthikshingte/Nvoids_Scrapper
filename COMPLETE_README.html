@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nvoids Job Hunt Automation — Complete Guide</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1f3864;
+            border-bottom: 3px solid #1f3864;
+            padding-bottom: 10px;
+            margin: 30px 0 20px 0;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #1f3864;
+            margin: 40px 0 15px 0;
+            font-size: 1.8em;
+            border-left: 4px solid #1f3864;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2c5aa0;
+            margin: 25px 0 10px 0;
+            font-size: 1.3em;
+        }
+        h4 {
+            color: #2c5aa0;
+            margin: 15px 0 8px 0;
+            font-size: 1.1em;
+        }
+        p, li {
+            margin-bottom: 12px;
+        }
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Courier New", monospace;
+            color: #d63384;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: "Courier New", monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        strong {
+            color: #1f3864;
+        }
+        a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            h1, h2 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><h1>Nvoids Job Hunt Automation — Complete Guide</h1></p><p><strong>Last Updated:</strong> July 2026  
+<strong>For:</strong> Anyone job hunting on nvoids.com (no coding experience required)  
+<strong>What it does:</strong> Finds recent jobs → dedupes → pushes to Google Sheet → drafts emails automatically</p><p>---</p><p><h2>Table of Contents</h2>
+1. <a href="#what-this-system-does">What This System Does</a>
+2. <a href="#what-you-need-to-get-started">What You Need to Get Started</a>
+3. <a href="#part-1-install-files">Part 1: Install Files</a>
+4. <a href="#part-2-set-up-config-file">Part 2: Set Up Config File</a>
+5. <a href="#part-3-test-the-scraper">Part 3: Test the Scraper</a>
+6. <a href="#part-4-google-sheet-automation-optional">Part 4: Google Sheet Automation (Optional)</a>
+7. <a href="#part-5-daily-usage">Part 5: Daily Usage</a>
+8. <a href="#customization--modification">Customization & Modification</a>
+9. <a href="#troubleshooting">Troubleshooting</a>
+10. <a href="#faq">FAQ</a></p><p>---</p><p><h2>What This System Does</h2></p><p>Imagine you need to send 100+ cold emails to recruiters for AI Engineer / GenAI / MLOps roles. This system:</p><p>1. <strong>Scrapes nvoids.com</strong> for jobs matching your keywords (e.g., "AI Engineer", "GenAI Architect")
+2. <strong>Keeps only recent jobs</strong> (last 24 hours by default) and skips W2-only positions automatically
+3. <strong>Extracts emails</strong> from each job listing (hidden emails are decoded)
+4. <strong>Dedupes</strong> — if the same job appears twice, only one row in the output
+5. <strong>Pushes to Google Sheets</strong> — new contacts appear in your "Outreach Tracker" sheet
+6. <strong>Auto-drafts emails</strong> — Google Apps Script creates 3 follow-up emails per contact (you press send)
+7. <strong>Tracks replies</strong> — marks contacts as "Replied" automatically</p><p><strong>Result:</strong> You go from 0 to 100 draft emails in one morning run, with all the heavy lifting automated.</p><p>---</p><p><h2>What You Need to Get Started</h2></p><p><h3>Required</h3>
+- <strong>Python 3.8+</strong> installed on your computer (<a href="https://www.python.org/downloads/">download here</a>)
+  - When installing: <strong>check the box "Add Python to PATH"</strong>
+- <strong>Windows PowerShell</strong> or <strong>Command Prompt</strong> (comes with Windows)
+- <strong>A Google account</strong> with Gmail
+- <strong>A Google Sheet</strong> named "Outreach Tracker" (you'll create this if you don't have one)
+- <strong>An Apps Script project</strong> linked to that sheet (Google will create this for you)</p><p><h3>Optional but Highly Recommended</h3>
+- <strong>Google Chrome</strong> (for any manual site visits)
+- <strong>A text editor</strong> like Notepad++ or VS Code (free)</p><p><h3>Not Needed</h3>
+- You don't need to know Python
+- You don't need to install anything complex
+- You don't need coding skills to use it</p><p>---</p><p><h2>Part 1: Install Files</h2></p><p><h3>What You're Installing</h3>
+You have <strong>6 main files</strong> to place in your job search folder:</p><p>1. <code>nvoids_scraper.py</code> — finds jobs
+2. <code>app.py</code> — the user interface
+3. <code>update_tracker.py</code> — dedupes jobs
+4. <code>sheet_sync.py</code> — talks to Google Sheets
+5. <code>config.json</code> — your settings
+6. <code>sheet_webhook.gs</code> — goes in Google Apps Script (separate step)</p><p><h3>Step 1A: Create a folder</h3></p><p>Create a folder on your computer called <code>Nvoids</code> (or any name you like).  
+Example path: <code>C:\Users\YourName\Desktop\Nvoids</code></p><p><h3>Step 1B: Download the files</h3></p><p>Download all files from the outputs folder:
+- <code>nvoids_scraper.py</code>
+- <code>app.py</code>
+- <code>update_tracker.py</code>
+- <code>sheet_sync.py</code>
+- <code>config.json</code></p><p><strong>Save them all in your <code>Nvoids</code> folder.</strong></p><p><h3>Step 1C: Install Python packages</h3></p><p>Python needs a few extra tools. Open <strong>PowerShell</strong> or <strong>Command Prompt</strong>:</p><p>1. Press <code>Windows Key + R</code>
+2. Type <code>powershell</code> and press Enter
+3. Copy this command and paste it into PowerShell:</p><p><pre><code>pip install requests beautifulsoup4 pandas streamlit</code></pre></p><p>Press Enter and wait for "Successfully installed..." message.</p><p><strong>Done!</strong> You have all the files.</p><p>---</p><p><h2>Part 2: Set Up Config File</h2></p><p>The <code>config.json</code> file stores all your preferences — keywords, hours, settings.</p><p><h3>Step 2A: Open the file</h3></p><p>- Navigate to your <code>Nvoids</code> folder
+- Right-click <code>config.json</code>
+- Choose "Open with" → <strong>Notepad</strong> (or your text editor)</p><p><h3>Step 2B: Edit your keywords</h3></p><p>Find this section:
+<pre><code>"keywords": ["AI Engineer", "GenAI Architect", "MLOps Engineer"],</code></pre></p><p>Replace the roles with <strong>your actual job titles</strong>. Examples:
+<pre><code>"keywords": ["Senior AI/ML Engineer", "LLM Engineer", "Prompt Engineer"],</code></pre></p><p>or</p><p><pre><code>"keywords": ["Data Scientist", "MLOps", "AI Architect"],</code></pre></p><p><h3>Step 2C: Edit your settings (optional)</h3></p><p>These defaults are already good, but you can tweak:</p><p><pre><code>"hours": 24,           // Keep jobs from last 24 hours (change to 48 for 2 days)
+"workers": 10,         // Parallel fetchers (8–12 is safe; higher = faster but hammers the site)
+"delay": 0.4,          // Pause between requests in seconds (0.3–0.5 is polite)
+"strict": false,       // true = only jobs with your keywords in the TITLE (safer but misses some)
+"master": "master_tracker.csv"  // Your master file name (leave as-is)</code></pre></p><p><h3>Step 2D: Leave these blank for now</h3></p><p><pre><code>"webhook_url": "",     // You'll fill this in Part 4
+"webhook_token": ""    // You'll fill this in Part 4</code></pre></p><p><h3>Step 2E: Save</h3></p><p>Press <code>Ctrl + S</code> and close the file.</p><p><strong>Done!</strong> Config is ready.</p><p>---</p><p><h2>Part 3: Test the Scraper</h2></p><p>Let's make sure everything works before moving to the app.</p><p><h3>Step 3A: Open PowerShell in your folder</h3></p><p>1. Navigate to your <code>Nvoids</code> folder
+2. In the address bar, type <code>powershell</code> and press Enter
+3. PowerShell opens in that folder</p><p><h3>Step 3B: Run the first scrape (cold cache)</h3></p><p>Type this command and press Enter:
+<pre><code>python nvoids_scraper.py</code></pre></p><p><strong>What to expect:</strong>
+- It searches for your keywords on nvoids
+- "Searching 'AI Engineer'..." appears
+- "Searching 'GenAI Architect'..." appears
+- Progress bar shows: <code>[####----] 45/60</code>
+- When done: <code>Done. 18 recent jobs -> nvoids_jobs.csv</code>
+- A file <code>nvoids_jobs.csv</code> appears in your folder
+- A file <code>seen_cache.json</code> appears (this is your cache)
+- <strong>Time:</strong> ~3–4 minutes</p><p><strong>If it fails:</strong>
+- "No such file or directory" → check you're in the right folder
+- "ModuleNotFoundError" → run Step 1C again
+- "403 Forbidden" → nvoids is rate-limiting; try again in 30 minutes or lower <code>--workers</code> to 5</p><p><h3>Step 3C: Run the second scrape (warm cache)</h3></p><p><strong>Immediately</strong> run the same command again:
+<pre><code>python nvoids_scraper.py</code></pre></p><p><strong>What to expect:</strong>
+- Much faster (~30 seconds)
+- Message: <code>Skipped 18 already-seen jobs via cache</code>
+- New CSV output: <code>nvoids_jobs.csv</code>
+- <strong>This is the cache working!</strong> ✓</p><p><h3>Step 3D: Check the output</h3></p><p>Open <code>nvoids_jobs.csv</code> in Excel or Google Sheets:
+- Columns: <code>job_title</code>, <code>location</code>, <code>posted</code>, <code>search_terms</code>, <code>url</code>, <code>phones</code>, <code>email_1</code>, <code>email_2</code> (if multiple)
+- Rows: recent jobs with recruiter emails extracted
+- <strong>This is what the app will use.</strong> ✓</p><p>---</p><p><h2>Part 4: Google Sheet Automation (Optional)</h2></p><p><strong>Skip this if you want to keep it manual</strong> (scrape → dedupe → paste yourself).</p><p><strong>Do this if you want:</strong> New contacts to flow automatically into your Outreach Tracker sheet.</p><p><h3>Step 4A: Create the Outreach Tracker sheet</h3></p><p>If you don't have one:
+1. Go to <a href="https://sheets.google.com">Google Sheets</a>
+2. Click <strong>+ New → Spreadsheet</strong>
+3. Name it <code>Outreach Tracker</code>
+4. Add column headers in row 1:
+   - <code>Date Contacted</code> (Column A)
+   - <code>Recruiter Email</code> (Column B)
+   - <code>Role</code> (Column C)
+   - <code>Location</code> (Column D)
+   - <code>Status</code> (Column E)
+   - Other optional: <code>Firm</code>, <code>URL</code>, <code>Phones</code>, <code>Day 1 Draft</code>, <code>Day 2 Draft</code>, etc.</p><p><h3>Step 4B: Open Google Apps Script</h3></p><p>1. In your Outreach Tracker sheet, go to <strong>Extensions → Apps Script</strong>
+2. You should see a file named something like <code>recruiter_outreach_v6</code> or <code>Code</code>
+3. Copy-paste the contents of <code>recruiter_outreach_v6.gs</code> into a new file if you don't have it</p><p><h3>Step 4C: Add the webhook file</h3></p><p>1. In Apps Script, click <strong>+ → Script file</strong>
+2. Name it <code>sheet_webhook</code>
+3. Copy-paste the entire contents of <code>sheet_webhook.gs</code> into this new file
+4. Find the line: <code>const WEBHOOK_TOKEN = 'CHANGE-ME-to-a-long-random-string';</code>
+5. Replace it with something like: <code>const WEBHOOK_TOKEN = 'my-secret-token-abc123xyz';</code>
+6. Save (Ctrl + S)</p><p><h3>Step 4D: Deploy as a web app</h3></p><p>1. Top right: click <strong>Deploy</strong> → <strong>New deployment</strong>
+2. Click the <strong>gear icon</strong> (Select type)
+3. Choose <strong>Web app</strong>
+4. Set:
+   - Execute as: <strong>Me</strong>
+   - Who has access: <strong>Anyone</strong>
+5. Click <strong>Deploy</strong>
+6. Click <strong>Authorize</strong>
+   - Google will ask for permission to access Sheets → approve
+7. <strong>Copy the URL</strong> that appears (looks like <code>https://script.google.com/macros/s/XXXXXXXXX/exec</code>)</p><p><h3>Step 4E: Paste into config.json</h3></p><p>1. Open <code>config.json</code> again
+2. Find these lines:
+<pre><code>"webhook_url": "",
+"webhook_token": ""</code></pre></p><p>3. Paste like this:
+<pre><code>"webhook_url": "https://script.google.com/macros/s/PASTE-YOUR-URL-HERE/exec",
+"webhook_token": "my-secret-token-abc123xyz"</code></pre></p><p>4. Save the file</p><p><h3>Step 4F: Test the webhook</h3></p><p>1. Open PowerShell in your <code>Nvoids</code> folder
+2. Run:
+<pre><code>python sheet_sync.py pull</code></pre></p><p><strong>What to expect:</strong>
+- If successful: "Pulled X sheet rows; updated Y of Z master rows"
+- If it fails: "Set webhook_url and webhook_token in config.json first"</p><p><strong>You're done with setup!</strong> ✓</p><p>---</p><p><h2>Part 5: Daily Usage</h2></p><p><h3>The App Interface</h3></p><p>Open the app every morning:</p><p><pre><code>streamlit run app.py</code></pre></p><p>A browser window opens showing the dashboard with tabs:
+- <strong>🔍 Scrape & Results</strong> — find jobs
+- <strong>🧹 Dedupe into Tracker</strong> — clean duplicates
+- <strong>📒 Master Tracker</strong> — your master list
+- <strong>📈 Analytics</strong> (when you have data)</p><p><h3>Morning Routine (30 seconds)</h3></p><p>1. <strong>Sidebar settings</strong> — set your roles, hours, workers
+2. Click <strong>🌅 Morning run (scrape → dedupe → push)</strong>
+3. Watch the progress bar
+4. <strong>New contacts</strong> appear on screen
+5. <strong>Auto-push</strong> checkbox: ON = straight to Sheet, OFF = review first
+6. Done! Check your Outreach Tracker sheet for new rows</p><p><h3>Without Google Sheets (Manual Mode)</h3></p><p>1. Click <strong>▶ Run scrape</strong>
+2. See results on screen
+3. Go to <strong>🧹 Dedupe into Tracker</strong> tab
+4. Click button and see the tracker output
+5. Download <code>new_to_contact_YYYY-MM-DD.csv</code>
+6. Paste into your Outreach Tracker sheet manually</p><p>---</p><p><h2>Customization & Modification</h2></p><p><h3>I Need to Change My Keywords</h3></p><p><strong>No coding needed:</strong>
+1. Open <code>config.json</code>
+2. Change the <code>keywords</code> list
+3. Save and restart the app</p><p><h3>I Want to Change the Email Template</h3></p><p>The email template is in <code>recruiter_outreach_v6.gs</code> (the Apps Script file).</p><p><strong>Using ChatGPT to modify it:</strong></p><p>Copy-paste this prompt into ChatGPT, <strong>replacing the bracketed parts</strong> with your info:</p><p><pre><code>I have a Google Apps Script that generates cold email templates for job outreach.
+I want to modify the email body.</p><p>Current email body:
+[PASTE THE CURRENT coldEmail_ FUNCTION FROM recruiter_outreach_v6.gs HERE]</p><p>I want to change it to:
+[DESCRIBE WHAT YOU WANT: e.g., "Make it shorter, add a specific achievement, change the tone to more casual"]</p><p>Specific details about me:
+- My background: [e.g., "I'm a Senior AI/ML Engineer with 12+ years in production ML systems"]
+- Key achievement to highlight: [e.g., "I built a LangGraph system that reduced processing time by 67%"]
+- Tone preference: [e.g., "Professional but friendly"]
+- Tech stack I specialize in: [e.g., "LangChain, RAG, FastAPI, AWS"]</p><p>Please provide the updated coldEmail_ function that I can copy-paste directly into my Apps Script.</code></pre></p><p>Then:
+1. Copy ChatGPT's response
+2. Paste it into your <code>recruiter_outreach_v6.gs</code> file (replace the <code>coldEmail_</code> function)
+3. Save and re-deploy</p><p><h3>I Want to Add More W2-Only Skip Phrases</h3></p><p>These are phrases that mark a job as "not for C2C" and should be skipped.</p><p><strong>Using ChatGPT:</strong></p><p><pre><code>I have a list of phrases that mark a job posting as "W2 only" (no C2C). 
+I want to add more to my list.</p><p>Current skip phrases:
+[PASTE YOUR CURRENT DEFAULT_SKIP LIST FROM nvoids_scraper.py HERE]</p><p>I also want to skip jobs that say:
+- [e.g., "Must be available full-time"]
+- [e.g., "No third-party contractors"]</p><p>Please give me the updated DEFAULT_SKIP list in Python format that I can copy-paste directly into nvoids_scraper.py.</code></pre></p><p>Then:
+1. Copy ChatGPT's response
+2. Paste it into <code>nvoids_scraper.py</code> (replace the <code>DEFAULT_SKIP</code> list)
+3. Save and restart the app</p><p><h3>I Want to Change the Master Tracker Columns</h3></p><p>The deduper cleans up messy recruiter titles. You can customize what gets removed.</p><p><strong>Using ChatGPT:</strong></p><p><pre><code>I have a Python function that cleans up messy job titles from recruiters.</p><p>Current function:
+[PASTE THE clean_title FUNCTION FROM update_tracker.py HERE]</p><p>The current behavior is: [DESCRIBE WHAT IT DOES, e.g., "It removes 'Urgent', 'W2 only', locations, years of experience"]</p><p>I want it to also:
+- [e.g., "Remove salary ranges like '$50-80k'"]
+- [e.g., "Keep company names in parentheses"]</p><p>Please provide the updated clean_title function.</code></pre></p><p>Then:
+1. Copy ChatGPT's response
+2. Paste it into <code>update_tracker.py</code>
+3. Save and test</p><p><h3>I Want to Change How Many Jobs It Fetches</h3></p><p><strong>No coding needed:</strong>
+1. Open the app
+2. Sidebar: change <strong>Limit</strong> from 0 to a number (e.g., 50 = fetch only first 50 jobs)
+3. or in PowerShell: <code>python nvoids_scraper.py --limit 50</code></p><p><h3>I Want to Use a Different Resume File</h3></p><p><strong>Using ChatGPT:</strong></p><p><pre><code>I have a Google Apps Script for email drafting. It attaches a resume from Google Drive.</p><p>Current code:</code></pre>
+const CONFIG = {
+  resumeFileId: 'YOUR_RESUME_DRIVE_FILE_ID',
+  ...
+};
+<pre><code>
+I want to use a different resume file instead. The file ID for my resume is: [YOUR_FILE_ID_HERE]</p><p>Please just give me the one line I need to replace.</code></pre></p><p><strong>To find your file ID:</strong>
+1. In Google Drive, right-click your resume
+2. Get link
+3. URL looks like: <code>https://drive.google.com/file/d/[THIS-IS-YOUR-ID]/view</code>
+4. Copy that ID
+5. Paste into the prompt</p><p>Then:
+1. Update <code>recruiter_outreach_v6.gs</code> with the new file ID
+2. Save and re-deploy</p><p><h3>I Want to Change the Time Frame (24h → 48h)</h3></p><p><strong>No coding needed:</strong>
+1. Open <code>config.json</code>
+2. Change <code>"hours": 24</code> to <code>"hours": 48</code>
+3. Save and restart</p><p><h3>I Want to Make the Email Subject Different</h3></p><p><strong>Using ChatGPT:</strong></p><p><pre><code>I have an email template in Google Apps Script that sets the subject line.</p><p>Current subject:</code></pre>
+subject: 'Application — ' + role + where + ' | Senior AI/ML Engineer (C2C)',
+<pre><code>
+I want to change it to:
+[e.g., "Interested in [role]", or "Application: [role] | [your title]"]</p><p>My background: [YOUR BACKGROUND]</p><p>Please give me the updated subject line in JavaScript format.</code></pre></p><p>Then:
+1. Update the <code>subject:</code> line in <code>recruiter_outreach_v6.gs</code>
+2. Save and re-deploy</p><p>---</p><p><h2>Troubleshooting</h2></p><p><h3>"Python not found" or "command not recognized"</h3></p><p><strong>Cause:</strong> Python isn't in your PATH.</p><p><strong>Fix:</strong>
+1. Uninstall Python
+2. Reinstall Python from <a href="https://www.python.org/downloads/">python.org</a>
+3. <strong>IMPORTANT:</strong> Check "Add Python to PATH" during installation
+4. Restart your computer
+5. Try again</p><p><h3>"ModuleNotFoundError: No module named 'requests'"</h3></p><p><strong>Cause:</strong> Packages didn't install.</p><p><strong>Fix:</strong>
+1. Open PowerShell
+2. Run:
+<pre><code>pip install requests beautifulsoup4 pandas streamlit</code></pre>
+3. Wait for "Successfully installed" message
+4. Try the command again</p><p><h3>"Permission denied: master_tracker.csv"</h3></p><p><strong>Cause:</strong> The file is open in Excel.</p><p><strong>Fix:</strong>
+1. Close Excel (close the CSV file)
+2. Try the command again
+3. A <code>.RESCUE_</code> file may have been created — that's fine, it has your data</p><p><h3>"Invalid Page" or "403 Forbidden"</h3></p><p><strong>Cause:</strong> nvoids is rate-limiting your IP because you're fetching too many pages.</p><p><strong>Fix:</strong>
+1. Wait 30 minutes
+2. Lower <code>--workers</code> to 5: <code>python nvoids_scraper.py --workers 5</code>
+3. Increase <code>--delay</code> to 1.0: <code>python nvoids_scraper.py --delay 1.0</code>
+4. Try the Browser engine if this persists (uses Chrome instead of requests)</p><p><h3>No jobs appear in the CSV</h3></p><p><strong>Cause:</strong> Your keywords didn't match any recent jobs OR all jobs are W2-only.</p><p><strong>Fix:</strong>
+1. Broaden keywords: "AI Engineer" → "AI"
+2. Increase hours: <code>"hours": 48</code> (check 2 days instead of 1)
+3. Turn off skip filter: <code>"strict": false</code>
+4. Check nvoids directly — search your keywords manually and see what you get</p><p><h3>Webhook isn't working / "bad token" error</h3></p><p><strong>Cause:</strong> URL or token is wrong.</p><p><strong>Fix:</strong>
+1. Open <code>config.json</code>
+2. Check that <code>webhook_url</code> starts with <code>https://</code> and ends with <code>/exec</code>
+3. Check that <code>webhook_token</code> matches <strong>exactly</strong> (with quotes, capitalization)
+4. Try <code>python sheet_sync.py pull</code> to test
+5. If still failing, re-copy the webhook URL from Apps Script Deploy panel</p><p><h3>The app is slow</h3></p><p><strong>Cause:</strong> Cache is helping, but you might be fetching too many jobs.</p><p><strong>Fix:</strong>
+1. Reduce <code>workers</code> to 4–6
+2. Reduce <code>hours</code> to 6–12 (fewer old jobs to check)
+3. Turn on <code>"strict": true</code> (fewer jobs overall)</p><p>---</p><p><h2>FAQ</h2></p><p><h3>Q: Does this send emails automatically?</h3></p><p><strong>A:</strong> No. It <strong>drafts</strong> emails in Gmail. You still press Send yourself. This is intentional — you can review, personalize, or skip any draft.</p><p><h3>Q: Will my Gmail be blocked for spam?</h3></p><p><strong>A:</strong> Unlikely if you follow these rules:
+- Don't send more than 150–200 emails per day
+- Space them out (use the <code>--delay</code> setting)
+- Personalize when possible (use the Gmail drafts)
+- Recruiters expect outreach emails</p><p><h3>Q: Can I use this on a Mac or Linux?</h3></p><p><strong>A:</strong> Yes! All the Python code is cross-platform. Commands are the same. Use "Terminal" instead of PowerShell.</p><p><h3>Q: What if I don't want Google Sheets automation?</h3></p><p><strong>A:</strong> Skip Part 4 entirely. Just use the app to scrape and dedupe, download the CSV, and paste manually.</p><p><h3>Q: Can I run this on multiple computers?</h3></p><p><strong>A:</strong> Yes. Copy the entire <code>Nvoids</code> folder to the other computer and follow the setup again. <strong>Tip:</strong> Use the same config.json so settings stay consistent.</p><p><h3>Q: What if a job posting has no email?</h3></p><p><strong>A:</strong> It's skipped (you need an email to contact them). nvoids always has contact emails — if one is missing, the listing is probably a duplicate or placeholder.</p><p><h3>Q: Can I use this for other job sites?</h3></p><p><strong>A:</strong> Not directly — it's built for nvoids's HTML structure. Other sites have different layouts. You'd need to modify the scraper (ask ChatGPT to help adapt the parsing).</p><p><h3>Q: How often should I run the scraper?</h3></p><p><strong>A:</strong> Once per day is optimal. The cache prevents re-fetching old jobs, so it's fast. Running every hour will hit rate limits.</p><p><h3>Q: Where do the phone numbers come from?</h3></p><p><strong>A:</strong> Extracted from job postings. nvoids listings rarely include phone numbers — they mostly list recruiter emails. If a posting has a phone, it appears in the <code>phones</code> column.</p><p><h3>Q: My master tracker is huge now. Is that okay?</h3></p><p><strong>A:</strong> Yes. It grows with every dedupe run (new contacts added). You can sort/filter in Excel. Once a year, archive old rows to a separate sheet if you want.</p><p><h3>Q: Can I customize the follow-up email templates?</h3></p><p><strong>A:</strong> Yes! See "Customization & Modification" section. Use ChatGPT to help rewrite them.</p><p><h3>Q: What if I mess up a file?</h3></p><p><strong>A:</strong> Download the original again from the outputs folder. You only need to redo the setup; your <code>config.json</code> and <code>master_tracker.csv</code> are yours.</p><p><h3>Q: Does this violate nvoids's terms of service?</h3></p><p><strong>A:</strong> No. Scraping job listings is normal; recruiters publish them publicly for this reason. The script is polite (delays between requests, caches results).</p><p><h3>Q: Can someone access my email/credentials?</h3></p><p><strong>A:</strong> The webhook uses a token (like a password) that only you set. The URL is public but useless without the correct token. Gmail credentials stay in your Google account — the script never sees them.</p><p>---</p><p><h2>Support & Next Steps</h2></p><p><h3>If Something Doesn't Work</h3></p><p>1. Check the <strong>Troubleshooting</strong> section above
+2. Search your error message online
+3. Ask ChatGPT (copy-paste the full error)
+4. Contact the person who shared this guide</p><p><h3>To Get Better Results</h3></p><p>- Broaden your keywords if you get 0 jobs
+- Narrow them if you get 10,000 (add role titles, not just skills)
+- Use <code>"strict": true</code> to filter out off-topic listings
+- Check <code>new_to_contact_YYYY-MM-DD.csv</code> before pushing to Sheet</p><p><h3>To Make It Your Own</h3></p><p>- Customize email templates (see ChatGPT prompts above)
+- Adjust skip phrases for your industry
+- Change the time window and workers per your risk tolerance
+- Add or modify columns in your master tracker</p><p>---</p><p><h2>Glossary (For Beginners)</h2></p><p>- <strong>Scrape:</strong> Download information from a website automatically
+- <strong>Dedupe:</strong> Remove duplicates (same job listed twice)
+- <strong>Cache:</strong> Saved list of jobs you've already fetched (speeds up next run)
+- <strong>Webhook:</strong> A communication link between your app and Google Sheets
+- <strong>CSV:</strong> Spreadsheet file format (opens in Excel)
+- <strong>C2C:</strong> Corp-to-Corp contract work (you're an LLC or contractor)
+- <strong>W2:</strong> Employee status (benefits, taxes handled by employer)
+- <strong>Draft:</strong> Unsent email in Gmail (you still press Send)
+- <strong>Token:</strong> A secret key (like a password) for the webhook
+- <strong>API:</strong> Way for programs to talk to each other</p><p>---</p><p><h2>Version & Updates</h2></p><p>- <strong>Current Version:</strong> 8.0 (July 2026)
+- <strong>Last Updated:</strong> July 12, 2026
+- <strong>Python Version Required:</strong> 3.8+
+- <strong>Tested On:</strong> Windows 10/11, macOS, Linux (Ubuntu)</p><p><strong>Check for updates</strong> if this version is more than 6 months old.</p><p>---</p><p><strong>Good luck with your job hunt! 🎯</strong></p><p>If you have questions, ask ChatGPT using the prompts in the "Customization" section, or contact the person who shared this guide.
+</p>
+        <div class="footer">
+            <p><strong>Document Version:</strong> 1.0 | <strong>Updated:</strong> July 2026</p>
+            <p><strong>How to save as PDF:</strong> Press Ctrl+P (Windows) or Cmd+P (Mac) → Choose "Save as PDF" → Choose location and click Save</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "keywords": [
+    "AI Engineer",
+    "GenAI",
+    "MLOps Engineer",
+    "AI ML",
+    "ML Engineer",
+    "Python",
+    "Data Scientist",
+    "Agentic AI"
+  ],
+  "hours": 24,
+  "workers": 4,
+  "delay": 0.4,
+  "strict": false,
+  "skip_extra": [
+    "Architect",
+    "Manager"
+  ],
+  "hotlist": "exclude",
+  "cache_file": "seen_cache.json",
+  "master": "master_tracker.csv"
+}

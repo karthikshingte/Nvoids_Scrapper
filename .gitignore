@@ -1,0 +1,38 @@
+# Secrets — never commit
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+service_account*.json
+
+# Local data / outputs
+*.csv
+*.csv.bak_*
+seen_cache.json
+nvoids_jobs.csv
+master_tracker.csv
+new_to_contact_*.csv
+
+# Generated documents
+*.docx
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Archives
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
