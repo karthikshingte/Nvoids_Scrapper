@@ -598,8 +598,3 @@ prints an actual token value — and `update_tracker.py`'s backup pruning logic.
 - **V7 sends real email automatically.** Always run `testRunNow()` against a few test rows before installing the daily trigger. Use `V6.txt` if you'd rather approve every message.
 
 ---
-
-## License
-
-No license specified. Add one before making this public if you want others to be
-able to use it.
